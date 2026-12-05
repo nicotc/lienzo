@@ -1102,8 +1102,8 @@ impl DiagramApp {
             step *= 5.0;
         }
         let view = self.camera.rect_s2w(self.camera.viewport);
-        let stroke = Stroke::new(1.0, GRID_COLOR);
-        let strong = Stroke::new(1.0, GRID_STRONG);
+        let stroke = Stroke::new(1.0_f32, GRID_COLOR);
+        let strong = Stroke::new(1.0_f32, GRID_STRONG);
 
         let mut x = (view.min.x / step).floor() * step;
         while x <= view.max.x {
@@ -1241,7 +1241,7 @@ impl DiagramApp {
         for id in &self.selection {
             if let Some(s) = self.doc.shape(*id) {
                 let r = cam.rect_w2s(shape_rect(s)).expand(3.0);
-                painter.rect_stroke(r, 2.0, Stroke::new(1.5, ACCENT), StrokeKind::Outside);
+                painter.rect_stroke(r, 2.0, Stroke::new(1.5_f32, ACCENT), StrokeKind::Outside);
             }
         }
         if let [id] = self.selection[..] {
@@ -1258,14 +1258,14 @@ impl DiagramApp {
                         h,
                         1.0,
                         Color32::WHITE,
-                        Stroke::new(1.5, ACCENT),
+                        Stroke::new(1.5_f32, ACCENT),
                         StrokeKind::Middle,
                     );
                 }
             }
         }
 
-        let dashed = Stroke::new(1.5, ACCENT);
+        let dashed = Stroke::new(1.5_f32, ACCENT);
         match &self.drag {
             Drag::Marquee { start, current } => {
                 let r = cam.rect_w2s(Rect::from_two_pos(*start, *current));
@@ -1273,7 +1273,7 @@ impl DiagramApp {
                     r,
                     0.0,
                     ACCENT.gamma_multiply(0.08),
-                    Stroke::new(1.0, ACCENT),
+                    Stroke::new(1.0_f32, ACCENT),
                     StrokeKind::Middle,
                 );
             }
