@@ -1,0 +1,40 @@
+[package]
+name = "lienzo"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.81"
+description = "Editor de diagramas y pizarra en Rust (escritorio y web)"
+
+[dependencies]
+eframe = { version = "0.31", features = ["persistence"] }
+egui = "0.31"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+log = "0.4"
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+env_logger = "0.11"
+rfd = "0.15"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+web-sys = { version = "0.3.70", features = [
+    "Window",
+    "Document",
+    "Element",
+    "HtmlCanvasElement",
+    "HtmlAnchorElement",
+    "HtmlElement",
+    "Blob",
+    "BlobPropertyBag",
+    "Url",
+] }
+
+[profile.release]
+opt-level = 2
+
+# Las dependencias optimizadas hacen que el modo debug sea fluido.
+[profile.dev.package."*"]
+opt-level = 2
